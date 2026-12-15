@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "checksum": "fa0778ff93a3871ca8567a9e8bad0090161a965c67ea951d51a92cf2ac8ec604",
+  "run": {
+    "id": "1d89f1d3-d6e7-427e-87f7-11430d1aaba1",
+    "startedAt": "2026-12-13T12:41:53.286Z",
+    "mode": "demo",
+    "scenario": "schema-drift",
+    "configFingerprint": "888f9270629383550f2217860349e9036ae351ac14547089946e53455325cdc5",
+    "providers": [
+      {
+        "id": "bridgers-defi",
+        "type": "bridgers",
+        "report": {
+          "generatedAt": "2026-12-13T12:41:53.307Z",
+          "mode": "demo (synthetic data)",
+          "mappingStatus": "passed",
+          "mappingFindings": [],
+          "quotes": [
+            {
+              "depositCoinCode": "ETH",
+              "receiveCoinCode": "USDT",
+              "issues": [
+                "No positive decimal string output amount was returned."
+              ],
+              "fields": {},
+              "status": "failed",
+              "latencyMs": 0
+            },
+            {
+              "depositCoinCode": "USDT",
+              "receiveCoinCode": "ETH",
+              "issues": [
+                "No positive decimal string output amount was returned."
+              ],
+              "fields": {},
+              "status": "failed",
+              "latencyMs": 0
+            }
+          ],
+          "errors": [],
+          "notes": [
+            "Amounts use explicit token decimals. No transaction is created or signed.",
+            "Wallet addresses, equipment identifiers and raw responses are excluded from reports.",
+            "Quote output fields are preserved without inferring their units or calculating a final receive amount."
+          ],
+          "passed": false
+        },
+        "alerts": [
+          {
+            "severity": "error",
+            "type": "route-unavailable",
+            "route": "ETH -> USDT"
+          },
+          {
+            "severity": "error",
+            "type": "route-unavailable",
+            "route": "USDT -> ETH"
+          }
+        ],
+        "summary": {
+          "total": 2,
+          "passed": 0,
+          "failed": 2,
+          "skipped": 0,
+          "p50Ms": 0,
+          "p95Ms": 0
+        },
+        "transport": {
+          "requests": 0,
+          "retries": 0,
+          "circuit": "not-used",
+          "synthetic": true
+        }
+      },
+      {
+        "id": "swft-cross-chain",
+        "type": "swft",
+        "report": {
+          "generatedAt": "2026-12-13T12:41:53.306Z",
+          "mode": "demo (synthetic data)",
+          "mappingStatus": "passed",
+          "mappingFindings": [],
+          "quotes": [
+            {
+              "depositCoinCode": "BTC",
+              "receiveCoinCode": "ETH",
+              "status": "failed",
+              "latencyMs": 2,
+              "issues": [
+                "Invalid or missing decimal string: receiveCoinFee"
+              ],
+              "fields": {
+                "depositMin": "0.001",
+                "depositMax": "10",
+                "instantRate": "30",
+                "minerFee": "0.001"
+              }
+            },
+            {
+              "depositCoinCode": "ETH",
+              "receiveCoinCode": "BTC",
+              "status": "failed",
+              "latencyMs": 0,
+              "issues": [
+                "Invalid or missing decimal string: receiveCoinFee"
+              ],
+              "fields": {
+                "depositMin": "0.001",
+                "depositMax": "10",
+                "instantRate": "0.033333333333333333",
+                "minerFee": "0.001"
+              }
+            },
+            {
+              "depositCoinCode": "BTC",
+              "receiveCoinCode": "USDT",
+              "status": "failed",
+              "latencyMs": 0,
+              "issues": [
+                "Invalid or missing decimal string: receiveCoinFee"
+              ],
+              "fields": {
+                "depositMin": "0.001",
+                "depositMax": "10",
+                "instantRate": "30",
+                "minerFee": "0.001"
+              }
+            },
+            {
+              "depositCoinCode": "USDT",
+              "receiveCoinCode": "ETH",
+              "status": "failed",
+              "latencyMs": 0,
+              "issues": [
+                "Invalid or missing decimal string: receiveCoinFee"
+              ],
+              "fields": {
+                "depositMin": "0.001",
+                "depositMax": "10",
+                "instantRate": "0.033333333333333333",
+                "minerFee": "0.001"
+              }
+            }
+          ],
+          "errors": [],
+          "notes": [
+            "Network and contract identity require manual verification against the provider catalog.",
+            "Rates are indicative. No executable quote or final receive amount is calculated."
+          ],
+          "passed": false
+        },
+        "alerts": [
+          {
+            "severity": "error",
+            "type": "route-unavailable",
+            "route": "BTC -> ETH"
+          },
+          {
+            "severity": "error",
+            "type": "availability-regression",
+            "route": "BTC -> ETH"
+          },
+          {
+            "severity": "warning",
+            "type": "response-fields-removed",
+            "route": "BTC -> ETH",
+            "fields": [
+              "receiveCoinFee"
+            ]
+          },
+          {
+            "severity": "error",
+            "type": "route-unavailable",
+            "route": "ETH -> BTC"
+          },
+          {
+            "severity": "info",
+            "type": "response-fields-added",
+            "route": "ETH -> BTC",
+            "fields": [
+              "depositMin",
+              "depositMax",
+              "instantRate",
+              "minerFee"
+            ]
+          },
+          {
+            "severity": "error",
+            "type": "route-unavailable",
+            "route": "BTC -> USDT"
+          },
+          {
+            "severity": "error",
+            "type": "availability-regression",
+            "route": "BTC -> USDT"
+          },
+          {
+            "severity": "warning",
+            "type": "response-fields-removed",
+            "route": "BTC -> USDT",
+            "fields": [
+              "receiveCoinFee"
+            ]
+          },
+          {
+            "severity": "error",
+            "type": "route-unavailable",
+            "route": "USDT -> ETH"
+          },
+          {
+            "severity": "error",
+            "type": "availability-regression",
+            "route": "USDT -> ETH"
+          },
+          {
+            "severity": "warning",
+            "type": "response-fields-removed",
+            "route": "USDT -> ETH",
+            "fields": [
+              "receiveCoinFee"
+            ]
+          }
+        ],
+        "summary": {
+          "total": 4,
+          "passed": 0,
+          "failed": 4,
+          "skipped": 0,
+          "p50Ms": 0,
+          "p95Ms": 2
+        },
+        "transport": {
+          "requests": 0,
+          "retries": 0,
+          "circuit": "not-used",
+          "synthetic": true
+        }
+      }
+    ],
+    "wallets": [
+      {
+        "index": 0,
+        "status": "passed",
+        "network": "bitcoin-mainnet",
+        "prefix": "xpub",
+        "publicKeyFingerprint": "13494b1aa4ac1d8d"
+      }
+    ],
+    "graph": {
+      "nodes": [
+        {
+          "id": "bridgers-defi:ETH",
+          "label": "ETH",
+          "provider": "bridgers-defi"
+        },
+        {
+          "id": "bridgers-defi:USDT",
+          "label": "USDT",
+          "provider": "bridgers-defi"
+        },
+        {
+          "id": "swft-cross-chain:BTC",
+          "label": "BTC",
+          "provider": "swft-cross-chain"
+        },
+        {
+          "id": "swft-cross-chain:ETH",
+          "label": "ETH",
+          "provider": "swft-cross-chain"
+        },
+        {
+          "id": "swft-cross-chain:USDT",
+          "label": "USDT",
+          "provider": "swft-cross-chain"
+        }
+      ],
+      "edges": [
+        {
+          "from": "bridgers-defi:ETH",
+          "to": "bridgers-defi:USDT",
+          "provider": "bridgers-defi",
+          "status": "failed"
+        },
+        {
+          "from": "bridgers-defi:USDT",
+          "to": "bridgers-defi:ETH",
+          "provider": "bridgers-defi",
+          "status": "failed"
+        },
+        {
+          "from": "swft-cross-chain:BTC",
+          "to": "swft-cross-chain:ETH",
+          "provider": "swft-cross-chain",
+          "status": "failed"
+        },
+        {
+          "from": "swft-cross-chain:ETH",
+          "to": "swft-cross-chain:BTC",
+          "provider": "swft-cross-chain",
+          "status": "failed"
+        },
+        {
+          "from": "swft-cross-chain:BTC",
+          "to": "swft-cross-chain:USDT",
+          "provider": "swft-cross-chain",
+          "status": "failed"
+        },
+        {
+          "from": "swft-cross-chain:USDT",
+          "to": "swft-cross-chain:ETH",
+          "provider": "swft-cross-chain",
+          "status": "failed"
+        }
+      ]
+    },
+    "finishedAt": "2026-12-13T12:41:53.457Z",
+    "durationMs": 171,
+    "passed": false
+  }
+}

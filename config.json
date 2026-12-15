@@ -1,0 +1,12 @@
+{
+  "timeoutMs": 10000,
+  "delayMs": 500,
+  "tokens": [
+    { "assetId": "bitcoin", "network": "bitcoin", "coinCode": "BTC" },
+    { "assetId": "ethereum", "network": "ethereum", "coinCode": "ETH" }
+  ],
+  "pairs": [
+    { "depositCoinCode": "BTC", "receiveCoinCode": "ETH" },
+    { "depositCoinCode": "ETH", "receiveCoinCode": "BTC" }
+  ]
+}

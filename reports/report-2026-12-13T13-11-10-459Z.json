@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-12-13T13:11:10.459Z",
+  "mode": "demo (synthetic data)",
+  "mappingStatus": "passed",
+  "mappingFindings": [],
+  "quotes": [
+    {
+      "depositCoinCode": "BTC",
+      "receiveCoinCode": "ETH",
+      "status": "passed",
+      "latencyMs": 0,
+      "issues": [],
+      "fields": {
+        "depositMin": "0.001",
+        "depositMax": "10",
+        "instantRate": "30",
+        "minerFee": "0.001",
+        "receiveCoinFee": "0.0001"
+      }
+    },
+    {
+      "depositCoinCode": "ETH",
+      "receiveCoinCode": "BTC",
+      "status": "passed",
+      "latencyMs": 0,
+      "issues": [],
+      "fields": {
+        "depositMin": "0.001",
+        "depositMax": "10",
+        "instantRate": "0.033333333333333333",
+        "minerFee": "0.001",
+        "receiveCoinFee": "0.0001"
+      }
+    }
+  ],
+  "errors": [],
+  "notes": [
+    "Network and contract identity require manual verification against the provider catalog.",
+    "Rates are indicative. No executable quote or final receive amount is calculated."
+  ],
+  "passed": true
+}

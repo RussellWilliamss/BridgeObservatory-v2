@@ -1,0 +1,195 @@
+{
+  "evidenceId": "1edb4774-e708-422a-99ed-37a10bfe3456",
+  "generatedAt": "2026-12-13T12:47:00.500Z",
+  "purpose": "SWFT technical feedback",
+  "mode": "synthetic-only",
+  "nodeVersion": "v24.16.0",
+  "platform": "win32",
+  "dependencyLockSha256": "b3ce7e0c8205ed5adc0b986d141861300c04366c05c120ac65c2ab51af737a3a",
+  "testsPassed": true,
+  "expectationsMet": true,
+  "scenarios": [
+    {
+      "scenario": "healthy",
+      "runId": "3ce1e893-6d3d-42c6-84ba-220a9bfba9b1",
+      "passed": true,
+      "providers": [
+        {
+          "id": "bridgers-defi",
+          "summary": {
+            "total": 2,
+            "passed": 2,
+            "failed": 0,
+            "skipped": 0,
+            "p50Ms": 0,
+            "p95Ms": 0
+          },
+          "mappingStatus": "passed",
+          "alerts": []
+        },
+        {
+          "id": "swft-cross-chain",
+          "summary": {
+            "total": 4,
+            "passed": 4,
+            "failed": 0,
+            "skipped": 0,
+            "p50Ms": 0,
+            "p95Ms": 0
+          },
+          "mappingStatus": "passed",
+          "alerts": []
+        }
+      ]
+    },
+    {
+      "scenario": "schema-drift",
+      "runId": "312c9f07-704e-47fe-b279-ff24e871b427",
+      "passed": false,
+      "providers": [
+        {
+          "id": "bridgers-defi",
+          "summary": {
+            "total": 2,
+            "passed": 0,
+            "failed": 2,
+            "skipped": 0,
+            "p50Ms": 0,
+            "p95Ms": 0
+          },
+          "mappingStatus": "passed",
+          "alerts": [
+            {
+              "severity": "error",
+              "type": "route-unavailable",
+              "route": "ETH -> USDT"
+            },
+            {
+              "severity": "error",
+              "type": "availability-regression",
+              "route": "ETH -> USDT"
+            },
+            {
+              "severity": "warning",
+              "type": "response-fields-removed",
+              "route": "ETH -> USDT",
+              "fields": [
+                "amountOut",
+                "amountOutMin"
+              ]
+            },
+            {
+              "severity": "error",
+              "type": "route-unavailable",
+              "route": "USDT -> ETH"
+            },
+            {
+              "severity": "error",
+              "type": "availability-regression",
+              "route": "USDT -> ETH"
+            },
+            {
+              "severity": "warning",
+              "type": "response-fields-removed",
+              "route": "USDT -> ETH",
+              "fields": [
+                "amountOut",
+                "amountOutMin"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "swft-cross-chain",
+          "summary": {
+            "total": 4,
+            "passed": 0,
+            "failed": 4,
+            "skipped": 0,
+            "p50Ms": 0,
+            "p95Ms": 0
+          },
+          "mappingStatus": "passed",
+          "alerts": [
+            {
+              "severity": "error",
+              "type": "route-unavailable",
+              "route": "BTC -> ETH"
+            },
+            {
+              "severity": "error",
+              "type": "availability-regression",
+              "route": "BTC -> ETH"
+            },
+            {
+              "severity": "warning",
+              "type": "response-fields-removed",
+              "route": "BTC -> ETH",
+              "fields": [
+                "receiveCoinFee"
+              ]
+            },
+            {
+              "severity": "error",
+              "type": "route-unavailable",
+              "route": "ETH -> BTC"
+            },
+            {
+              "severity": "error",
+              "type": "availability-regression",
+              "route": "ETH -> BTC"
+            },
+            {
+              "severity": "warning",
+              "type": "response-fields-removed",
+              "route": "ETH -> BTC",
+              "fields": [
+                "receiveCoinFee"
+              ]
+            },
+            {
+              "severity": "error",
+              "type": "route-unavailable",
+              "route": "BTC -> USDT"
+            },
+            {
+              "severity": "error",
+              "type": "availability-regression",
+              "route": "BTC -> USDT"
+            },
+            {
+              "severity": "warning",
+              "type": "response-fields-removed",
+              "route": "BTC -> USDT",
+              "fields": [
+                "receiveCoinFee"
+              ]
+            },
+            {
+              "severity": "error",
+              "type": "route-unavailable",
+              "route": "USDT -> ETH"
+            },
+            {
+              "severity": "error",
+              "type": "availability-regression",
+              "route": "USDT -> ETH"
+            },
+            {
+              "severity": "warning",
+              "type": "response-fields-removed",
+              "route": "USDT -> ETH",
+              "fields": [
+                "receiveCoinFee"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Synthetic evidence does not establish live API compatibility.",
+    "API product, field units and partner requirements require SWFT confirmation."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "bash",
+      "type": "shell",
+      "osx": { "command": "npm install" },
+      "linux": { "command": "npm install" },
+      "windows": { "command": "npm install" },
+      "options" :{ "timeout": "300000" },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "never",
+        "echo": false,
+        "focus": false,
+        "close": true,
+        "panel": "dedicated",
+        "showReuseMessage": false
+      },
+      "runOptions": {
+        "runOn": "folderOpen"
+      }
+    }
+  ]
+}

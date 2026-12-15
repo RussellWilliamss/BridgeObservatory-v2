@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bridge Observatory</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+  <aside><div class="brand">EX<span> / </span>LAB</div><div class="caption">INTEGRATION SYSTEMS</div><nav><a href="#overview">Overview</a><a href="#providers">Providers</a><a href="#routes">Route topology</a><a href="#alerts">Diagnostics</a><a href="#history">Run history</a></nav><div class="aside-footer">SWFT × BRIDGERS<br>Local integration workspace<br><span id="connection">Connecting to event stream</span></div></aside>
+  <main>
+    <header id="overview"><div><div class="eyebrow">WALLET INFRASTRUCTURE / OBSERVABILITY</div><h1>Bridge Observatory<span>.</span></h1><p>Provider contracts, asset compatibility and route health in one workspace.</p></div><div class="mode" id="mode">Loading</div></header>
+    <div class="toolbar"><span id="status">Waiting for the first diagnostic cycle</span><button id="refresh">Refresh</button></div>
+    <div id="notice" role="status"></div>
+    <section class="stats" id="stats"></section>
+    <section id="providers"><div class="section-title"><h2>Provider health</h2><span>DIRECTED ROUTE CHECKS</span></div><div class="provider-grid" id="provider-cards"></div></section>
+    <section id="routes"><div class="section-title"><h2>Route topology</h2><span>PROVIDER-SCOPED ASSET IDENTITIES</span></div><div class="panel graph"><svg id="graph" viewBox="0 0 900 280" role="img" aria-label="Directed diagnostic route graph"></svg><p>Arrows show configured directions. Separate provider catalogs are never merged by ticker.</p></div></section>
+    <div class="columns"><section id="alerts"><div class="section-title"><h2>Contract diagnostics</h2></div><div class="panel" id="alert-list"></div></section><section><div class="section-title"><h2>Wallet compatibility</h2></div><div class="panel" id="wallet-list"></div></section></div>
+    <section><div class="section-title"><h2>Quote inspections</h2><span>PROVIDER DECIMAL STRINGS PRESERVED</span></div><div class="panel table-wrap"><table><thead><tr><th>Provider</th><th>Route</th><th>Status</th><th>Latency</th><th>Validated fields / findings</th></tr></thead><tbody id="quote-rows"></tbody></table></div></section>
+    <div class="columns"><section id="history"><div class="section-title"><h2>Run history</h2></div><div class="panel" id="run-list"></div></section><section><div class="section-title"><h2>Event stream</h2></div><div class="panel event-list" id="event-list"></div></section></div>
+    <footer>Built with Exodus fetch and xpub-converter · Synthetic results are explicitly labeled · <a href="/metrics">Prometheus metrics</a></footer>
+  </main>
+</body>
+</html>

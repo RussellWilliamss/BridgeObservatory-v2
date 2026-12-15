@@ -1,0 +1,26 @@
+{
+  "name": "swft-integration-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Bridge Observatory: multi-provider wallet integration diagnostics and monitoring",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "demo": "node bridgers.js --demo",
+    "start": "node bridgers.js",
+    "test": "node --test",
+    "platform": "node platform.js",
+    "platform:once": "node platform.js --once",
+    "platform:outage": "node platform.js --once --scenario outage",
+    "platform:drift": "node platform.js --once --scenario schema-drift",
+    "review": "node scripts/review.js",
+    "package:review": "node scripts/package-review.js"
+  },
+  "dependencies": {
+    "@exodus/fetch": "1.7.5",
+    "json-schema-inspector": "1.1.7",
+    "xpub-converter": "1.0.3"
+  }
+}
